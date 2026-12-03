@@ -368,6 +368,41 @@
     font-size: 13.5px;
   }
 
+  /* Botão de copiar dos blocos de código (fica fora do <pre> para não rolar junto com o código) */
+  .paper article .code-block {
+    position: relative;
+    margin: 0 0 20px;
+  }
+
+  .paper article .code-block > pre { margin: 0; }
+
+  .code-copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    cursor: default;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .code-block:hover .code-copy-btn,
+  .code-copy-btn:focus-visible,
+  .code-copy-btn.copied { opacity: 1; }
+
+  .code-copy-btn:hover { color: var(--ink); background: var(--bg-elevated); }
+  .code-copy-btn.copied { color: var(--teal); }
+  .code-copy-btn svg { width: 16px; height: 16px; }
+
   /* ---------- JSON viewer ---------- */
   .json-view {
     font-family: var(--mono);
@@ -452,6 +487,7 @@
     .paper { box-shadow: none; padding: 0; }
     .paper::before { display: none; }
     .table-scroll { overflow: visible; }
+    .code-copy-btn { display: none !important; }
     body { background: white; }
   }
 </style>
@@ -685,6 +721,60 @@
     return '<div class="table-scroll"><table><tbody>' + rows + '</tbody></table></div>';
   }
 
+  // Botão de copiar em cada bloco de código do Markdown (JSON e XML já têm o "Copiar" da barra)
+  const codeCopyTexts = { copy: 'Copiar código', copied: 'Copiado!' };
+  const COPY_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>';
+  const COPIED_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+
+  function setCodeCopyTitle(btn) {
+    const title = btn.classList.contains('copied') ? codeCopyTexts.copied : codeCopyTexts.copy;
+    btn.title = title;
+    btn.setAttribute('aria-label', title);
+  }
+
+  // Permite traduzir os textos do botão (usado pelo Markdown Editor)
+  function setCodeCopyTexts(copy, copied) {
+    if (copy) codeCopyTexts.copy = copy;
+    if (copied) codeCopyTexts.copied = copied;
+    content.querySelectorAll('.code-copy-btn').forEach(setCodeCopyTitle);
+  }
+
+  function addCodeCopyButtons() {
+    content.querySelectorAll('pre').forEach((pre) => {
+      if (pre.parentElement.classList.contains('code-block')) return;
+      const block = document.createElement('div');
+      block.className = 'code-block';
+      pre.parentNode.insertBefore(block, pre);
+      block.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.innerHTML = COPY_ICON;
+      setCodeCopyTitle(btn);
+      let resetTimer = null;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const code = pre.querySelector('code') || pre;
+        copyToClipboard(code.textContent.replace(/\n$/, '')).then(() => {
+          btn.classList.add('copied');
+          btn.innerHTML = COPIED_ICON;
+          setCodeCopyTitle(btn);
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = COPY_ICON;
+            setCodeCopyTitle(btn);
+          }, 1500);
+        }).catch(() => {
+          alert('Não foi possível copiar para a área de transferência.');
+        });
+      });
+      block.appendChild(btn);
+    });
+  }
+
   function renderMarkdown(text, name) {
     try {
       const frontmatter = extractFrontmatter(text);
@@ -703,6 +793,7 @@
         table.parentNode.insertBefore(wrap, table);
         wrap.appendChild(table);
       });
+      addCodeCopyButtons();
     } catch (e) {
       content.innerHTML = '<p style="color:#b0413e">Não foi possível interpretar este arquivo como Markdown.</p>';
     }

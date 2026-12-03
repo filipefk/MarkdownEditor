@@ -39,6 +39,7 @@ namespace MarkdownEditor
                 definir('#dropzone .or-paste', t.colar);
                 definir('#paperWrap .footnote', t.rodape);
                 definir('.drag-overlay-box', t.solteAqui);
+                if (typeof setCodeCopyTexts === 'function') setCodeCopyTexts(t.copiarCodigo, t.codigoCopiado);
             };
             """;
 
@@ -135,7 +136,9 @@ namespace MarkdownEditor
                 ["escolher"] = Textos.Obter("PreviaEscolher"),
                 ["colar"] = Textos.Obter("PreviaColar"),
                 ["rodape"] = Textos.Obter("PreviaRodape"),
-                ["solteAqui"] = Textos.Obter("PreviaSolteAqui")
+                ["solteAqui"] = Textos.Obter("PreviaSolteAqui"),
+                ["copiarCodigo"] = Textos.Obter("PreviaCopiarCodigo"),
+                ["codigoCopiado"] = Textos.Obter("PreviaCodigoCopiado")
             };
             await wvwPreview.ExecuteScriptAsync($"window.aplicarIdioma && aplicarIdioma({Js(textos)});");
         }

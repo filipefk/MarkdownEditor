@@ -234,6 +234,12 @@
   <data name="PreviaCopiar" xml:space="preserve">
     <value>Copy</value>
   </data>
+  <data name="PreviaCopiarCodigo" xml:space="preserve">
+    <value>Copy code</value>
+  </data>
+  <data name="PreviaCodigoCopiado" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
   <data name="PreviaNovo" xml:space="preserve">
     <value>Open another file</value>
   </data>
