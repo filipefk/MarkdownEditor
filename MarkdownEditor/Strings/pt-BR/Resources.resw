@@ -261,20 +261,14 @@
   <data name="PreviaSolteAqui" xml:space="preserve">
     <value>Solte o arquivo aqui para abrir</value>
   </data>
-  <data name="PreviaExportarPdf" xml:space="preserve">
-    <value>Imprimir em PDF</value>
+  <data name="PreviaMenuImprimir" xml:space="preserve">
+    <value>Imprimir</value>
   </data>
   <data name="PreviaExportarHtml" xml:space="preserve">
     <value>Gerar um HTML</value>
   </data>
-  <data name="ExportarPdfTitulo" xml:space="preserve">
-    <value>Imprimir em PDF</value>
-  </data>
   <data name="ExportarHtmlTitulo" xml:space="preserve">
     <value>Gerar um HTML</value>
-  </data>
-  <data name="TipoPdf" xml:space="preserve">
-    <value>Documento PDF</value>
   </data>
   <data name="TipoHtml" xml:space="preserve">
     <value>Página HTML</value>

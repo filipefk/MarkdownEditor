@@ -142,10 +142,6 @@ namespace MarkdownEditor
                     Disparar(TratarNovoAsync());
                     break;
 
-                case MensagemExportarPdf:
-                    Disparar(ExportarPdfAsync());
-                    break;
-
                 case MensagemExportarHtml:
                     Disparar(ExportarHtmlAsync());
                     break;

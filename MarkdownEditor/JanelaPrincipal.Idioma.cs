@@ -22,7 +22,7 @@ namespace MarkdownEditor
                     tema.title = t.temaDica;
                 }
                 definir('#printBtn', t.imprimir);
-                definir('#exportarPdfBtn', t.exportarPdf);
+                definir('#imprimirBtn', t.menuImprimir);
                 definir('#exportarHtmlBtn', t.exportarHtml);
                 const copiar = document.getElementById('copyBtn');
                 const iconeCopiar = document.getElementById('copyIcon');
@@ -131,7 +131,7 @@ namespace MarkdownEditor
                 ["tema"] = Textos.Obter("PreviaTema"),
                 ["temaDica"] = Textos.Obter("PreviaTemaDica"),
                 ["imprimir"] = Textos.Obter("PreviaImprimir"),
-                ["exportarPdf"] = Textos.Obter("PreviaExportarPdf"),
+                ["menuImprimir"] = Textos.Obter("PreviaMenuImprimir"),
                 ["exportarHtml"] = Textos.Obter("PreviaExportarHtml"),
                 ["copiar"] = Textos.Obter("PreviaCopiar"),
                 ["novo"] = Textos.Obter("PreviaNovo"),

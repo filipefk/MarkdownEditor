@@ -7,10 +7,10 @@ namespace MarkdownEditor
 {
     public sealed partial class JanelaPrincipal
     {
-        private sealed record ConteudoExportado(string Html, string Css, string Nome, string Idioma, string[] Imagens,
+        private sealed record ConteudoExportado(string Html, string Css, string Idioma, string[] Imagens,
             string TextoCopiar, string TextoCopiado, string IconeCopiar, string IconeCopiado);
 
-        // Na impressão (PDF ou impressora) o documento sai sempre com as cores do tema claro, mesmo com o tema escuro ativo.
+        // Na impressão o documento sai sempre com as cores do tema claro, mesmo com o tema escuro ativo.
         private const string CssImpressaoClara = """
             @media print {
               :root, html[data-theme] {
@@ -63,7 +63,7 @@ namespace MarkdownEditor
             """;
 
         // Injetado no visualizador (sem alterar o HTML): o botão "Exportar / Imprimir" passa a abrir um menu com
-        // "Imprimir em PDF" e "Gerar um HTML". O clique é interceptado na captura, antes do window.print() da página;
+        // "Imprimir" (a janela de impressão de antes) e "Gerar um HTML". O clique é interceptado na captura, antes do window.print() da página;
         // o botão continua no DOM porque a página controla o disabled dele. O estilo injetado é marcado para não ir
         // para o HTML exportado.
         private static readonly string ScriptMenuExportar = $$"""
@@ -95,20 +95,20 @@ namespace MarkdownEditor
                     menu.querySelector('button').focus();
                 };
 
-                const criarItem = (id, mensagem) => {
+                const criarItem = (id, acao) => {
                     const item = document.createElement('button');
                     item.type = 'button';
                     item.id = id;
                     item.setAttribute('role', 'menuitem');
                     item.addEventListener('click', () => {
                         fechar();
-                        window.chrome.webview.postMessage(mensagem);
+                        acao();
                     });
                     menu.appendChild(item);
                 };
 
-                criarItem('exportarPdfBtn', 'exportar:pdf');
-                criarItem('exportarHtmlBtn', 'exportar:html');
+                criarItem('imprimirBtn', () => window.print());
+                criarItem('exportarHtmlBtn', () => window.chrome.webview.postMessage('exportar:html'));
                 document.body.appendChild(menu);
                 botao.setAttribute('aria-haspopup', 'menu');
                 botao.setAttribute('aria-expanded', 'false');
@@ -158,7 +158,6 @@ namespace MarkdownEditor
                 return {
                     html: clone.outerHTML,
                     css: [...document.querySelectorAll('head style:not([data-markdown-editor])')].map((s) => s.textContent).join('\n'),
-                    nome: filenameEl.textContent || '',
                     idioma: document.documentElement.lang || '',
                     imagens,
                     textoCopiar: codeCopyTexts.copy,
@@ -205,41 +204,6 @@ namespace MarkdownEditor
             });
             """;
 
-        private async Task ExportarPdfAsync()
-        {
-            if (!_previewPronto)
-                return;
-
-            await AtualizarPreviaAsync();
-
-            var caminho = await EscolherDestinoExportacaoAsync(Textos.Obter("ExportarPdfTitulo"), ".pdf", Textos.Obter("TipoPdf"), [".pdf"]);
-            if (caminho == null)
-                return;
-
-            bool gerado;
-            try
-            {
-                var preview = wvwPreview.CoreWebView2;
-                var configuracoes = preview.Environment.CreatePrintSettings();
-                configuracoes.ShouldPrintBackgrounds = true;
-                configuracoes.ShouldPrintHeaderAndFooter = false;
-                gerado = await preview.PrintToPdfAsync(caminho, configuracoes);
-            }
-            catch (Exception ex)
-            {
-                await AvisarAsync(Textos.Formatar("ErroExportar", ex.Message));
-                return;
-            }
-
-            if (!gerado)
-            {
-                await AvisarAsync(Textos.Formatar("ErroExportar", caminho));
-                return;
-            }
-
-            await OferecerAbrirExportadoAsync(caminho);
-        }
-
         private async Task ExportarHtmlAsync()
         {
             if (!_previewPronto)
@@ -266,12 +230,12 @@ namespace MarkdownEditor
             if (caminho == null)
                 return;
 
-            var html = await MontarHtmlExportadoAsync(conteudo);
+            var html = await MontarHtmlExportadoAsync(conteudo, Path.GetFileNameWithoutExtension(caminho));
             if (await GravarArquivoAsync(caminho, html, CodificacaoPadrao))
                 await OferecerAbrirExportadoAsync(caminho);
         }
 
-        private static async Task<string> MontarHtmlExportadoAsync(ConteudoExportado conteudo)
+        private static async Task<string> MontarHtmlExportadoAsync(ConteudoExportado conteudo, string nomeArquivo)
         {
             var artigo = new StringBuilder(conteudo.Html);
             for (var i = 0; i < conteudo.Imagens.Length; i++)
@@ -284,7 +248,7 @@ namespace MarkdownEditor
                 ["iconeCopiar"] = conteudo.IconeCopiar,
                 ["iconeCopiado"] = conteudo.IconeCopiado
             };
-            var titulo = WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(conteudo.Nome) ? NomeAplicativo : conteudo.Nome);
+            var titulo = WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(nomeArquivo) ? NomeAplicativo : nomeArquivo);
             var idioma = WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(conteudo.Idioma) ? Textos.IdiomaAtual : conteudo.Idioma);
 
             return $$"""
