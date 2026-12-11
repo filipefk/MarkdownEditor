@@ -35,6 +35,7 @@ namespace MarkdownEditor
                 await preview.AddScriptToExecuteOnDocumentCreatedAsync(ScriptMonitorarEventos);
                 await preview.AddScriptToExecuteOnDocumentCreatedAsync(ScriptIdiomaPrevia);
                 await preview.AddScriptToExecuteOnDocumentCreatedAsync(ScriptImagensPrevia);
+                await preview.AddScriptToExecuteOnDocumentCreatedAsync(ScriptMenuExportar);
                 // Só pedidos de imagem: qualquer outro acesso ao host (iframe, fetch, script) não tem resposta.
                 preview.AddWebResourceRequestedFilter(RaizImagens + "*", CoreWebView2WebResourceContext.Image);
                 preview.WebResourceRequested += CoreWebView2_WebResourceRequested;
@@ -139,6 +140,14 @@ namespace MarkdownEditor
 
                 case MensagemNovo:
                     Disparar(TratarNovoAsync());
+                    break;
+
+                case MensagemExportarPdf:
+                    Disparar(ExportarPdfAsync());
+                    break;
+
+                case MensagemExportarHtml:
+                    Disparar(ExportarHtmlAsync());
                     break;
 
                 case MensagemArquivoSolto:

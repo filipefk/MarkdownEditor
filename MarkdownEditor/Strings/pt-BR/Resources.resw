@@ -229,7 +229,7 @@
     <value>Alternar tema claro/escuro</value>
   </data>
   <data name="PreviaImprimir" xml:space="preserve">
-    <value>Exportar / Imprimir</value>
+    <value>Exportar ▾</value>
   </data>
   <data name="PreviaCopiar" xml:space="preserve">
     <value>Copiar</value>
@@ -260,5 +260,29 @@
   </data>
   <data name="PreviaSolteAqui" xml:space="preserve">
     <value>Solte o arquivo aqui para abrir</value>
+  </data>
+  <data name="PreviaExportarPdf" xml:space="preserve">
+    <value>Imprimir em PDF</value>
+  </data>
+  <data name="PreviaExportarHtml" xml:space="preserve">
+    <value>Gerar um HTML</value>
+  </data>
+  <data name="ExportarPdfTitulo" xml:space="preserve">
+    <value>Imprimir em PDF</value>
+  </data>
+  <data name="ExportarHtmlTitulo" xml:space="preserve">
+    <value>Gerar um HTML</value>
+  </data>
+  <data name="TipoPdf" xml:space="preserve">
+    <value>Documento PDF</value>
+  </data>
+  <data name="TipoHtml" xml:space="preserve">
+    <value>Página HTML</value>
+  </data>
+  <data name="ExportadoAbrir" xml:space="preserve">
+    <value>Arquivo gerado em:&#xA;{0}&#xA;&#xA;Deseja abri-lo agora?</value>
+  </data>
+  <data name="ErroExportar" xml:space="preserve">
+    <value>Não foi possível exportar a visualização.&#xA;&#xA;{0}</value>
   </data>
 </root>

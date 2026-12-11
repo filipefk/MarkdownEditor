@@ -229,7 +229,7 @@
     <value>Toggle light/dark theme</value>
   </data>
   <data name="PreviaImprimir" xml:space="preserve">
-    <value>Export / Print</value>
+    <value>Export ▾</value>
   </data>
   <data name="PreviaCopiar" xml:space="preserve">
     <value>Copy</value>
@@ -260,5 +260,29 @@
   </data>
   <data name="PreviaSolteAqui" xml:space="preserve">
     <value>Drop the file here to open it</value>
+  </data>
+  <data name="PreviaExportarPdf" xml:space="preserve">
+    <value>Print to PDF</value>
+  </data>
+  <data name="PreviaExportarHtml" xml:space="preserve">
+    <value>Generate HTML</value>
+  </data>
+  <data name="ExportarPdfTitulo" xml:space="preserve">
+    <value>Print to PDF</value>
+  </data>
+  <data name="ExportarHtmlTitulo" xml:space="preserve">
+    <value>Generate HTML</value>
+  </data>
+  <data name="TipoPdf" xml:space="preserve">
+    <value>PDF document</value>
+  </data>
+  <data name="TipoHtml" xml:space="preserve">
+    <value>HTML page</value>
+  </data>
+  <data name="ExportadoAbrir" xml:space="preserve">
+    <value>File generated at:&#xA;{0}&#xA;&#xA;Do you want to open it now?</value>
+  </data>
+  <data name="ErroExportar" xml:space="preserve">
+    <value>Could not export the preview.&#xA;&#xA;{0}</value>
   </data>
 </root>

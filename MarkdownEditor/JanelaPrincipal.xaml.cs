@@ -27,6 +27,8 @@ namespace MarkdownEditor
         private const string MensagemNavegarAvancar = "navegar:avancar";
         private const string PrefixoMensagemTema = "tema:";
         private const string MensagemNovo = "novo";
+        private const string MensagemExportarPdf = "exportar:pdf";
+        private const string MensagemExportarHtml = "exportar:html";
         private const string MensagemEditorPronto = "pronto";
         private const string PrefixoMensagemEditorAlterado = "alterado:";
         private const string MensagemEditorSalvar = "salvar";

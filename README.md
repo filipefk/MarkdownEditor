@@ -27,7 +27,10 @@ Não tem propaganda, não tem coleta de dados, não tem acesso a internet, apena
   - Colar texto (Ctrl+V) para visualizar sem precisar de arquivo.
   - Botão "Escolher arquivo" / "Abrir outro arquivo".
   - Tema claro/escuro (a escolha fica salva).
-  - Copiar o conteúdo e Exportar/Imprimir (inclusive para PDF).
+  - Copiar o conteúdo.
+- **Exportar** (botão da barra do visualizador), com duas opções:
+  - **Imprimir em PDF**: gera o PDF direto, sempre com as cores do tema claro.
+  - **Gerar um HTML**: um único arquivo `.html` autocontido (estilos, imagens locais embutidas e botões de copiar código) que abre em qualquer navegador e acompanha o tema claro/escuro de quem o abrir. Imagens da internet continuam como links.
 - **Edição**: o seletor **Visualizar** / **Editar** da barra de comandos alterna entre a prévia e o editor de código **Monaco** (o mesmo do VS Code) com realce de sintaxe para Markdown, JSON e XML, números de linha, busca (Ctrl+F) e as cores do tema claro/escuro.
   - **Salvar** (ou **Ctrl+S**) grava o arquivo na mesma codificação em que foi lido, primeiro num temporário e só depois trocando pelo original (uma falha no meio não corrompe o arquivo). Texto colado ou novo abre o **Salvar como**, e o arquivo salvo passa a aparecer selecionado na árvore.
   - **Desfazer alterações** volta ao conteúdo original do arquivo (Ctrl+Z ainda recupera as edições).
